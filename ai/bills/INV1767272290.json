@@ -1,0 +1,16 @@
+{
+  "invoice_no": "INV1767272290",
+  "items": [
+    {
+      "item_id": 3,
+      "name": "honey",
+      "qty": 1,
+      "unit_price": 30.0,
+      "amount": 30.0
+    }
+  ],
+  "total_amount": 30.0,
+  "grand_total": 30.0,
+  "tax_amount": 0.0,
+  "created_at": "2026-01-01T18:28:10.394495"
+}

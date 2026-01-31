@@ -1,0 +1,21 @@
+{
+  "invoice_no": "INV1767253664",
+  "items": [
+    {
+      "item_id": 1,
+      "name": "chocolate",
+      "qty": 4.0,
+      "unit_price": 20.0,
+      "amount": 80.0
+    },
+    {
+      "item_id": 2,
+      "name": "biscuit",
+      "qty": 4.0,
+      "unit_price": 25.0,
+      "amount": 100.0
+    }
+  ],
+  "total_amount": 180.0,
+  "created_at": "2026-01-01T13:17:50.249915"
+}

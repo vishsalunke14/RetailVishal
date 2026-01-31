@@ -1,0 +1,29 @@
+# AI Retail Management System - Production Requirements
+# Python 3.10+ recommended
+
+# Database
+psycopg2-binary>=2.9.11
+
+# Speech Recognition & TTS
+SpeechRecognition>=3.10.1
+gTTS==2.5.1
+# pygame==2.6.1  # Commented out due to build issues on Python 3.14; use playsound instead
+playsound==1.2.2
+
+# HTTP Requests for Backend API
+requests>=2.31.0
+
+# Configuration
+python-dotenv==1.0.1
+
+# API Server (FastAPI with WebSocket support)
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+pydantic>=2.0.0
+
+# Audio Processing
+pydub>=0.25.1
+
+# Note: FFmpeg must be installed system-wide (not via pip)
+# Install with: sudo apt install ffmpeg (Linux) or brew install ffmpeg (macOS)

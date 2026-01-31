@@ -1,0 +1,336 @@
+/* Split Screen Layout */
+.login-split-screen {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Left Panel (Brand) --- */
+.login-left-panel {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, #8a0307 0%, #c6040a 60%, #e61d24 100%);
+  /* Richer gradient */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Texture Overlay REMOVED */
+
+/* Removed .left-panel-gradient */
+
+.left-panel-content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+}
+
+/* Centered Branding */
+.brand-display-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.logo-container-large {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 24px;
+  padding: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-image-large {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.brand-title-large {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  /* Bold and clean */
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+
+.brand-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Right Panel (Form) --- */
+.login-right-panel {
+  flex: 1;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.form-header {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.form-header h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 32px;
+  /* Slightly smaller for 'normal' professional look */
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Modern Form Styles */
+.modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.form-group input {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  background: white;
+  /* Clean white background */
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #c6040a;
+  box-shadow: 0 0 0 4px rgba(198, 4, 10, 0.1);
+  background: white;
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+}
+
+.toggle-password:hover {
+  color: #333;
+}
+
+/* Form Options (Checkbox & Forgot Password) */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -8px;
+}
+
+/* Custom Checkbox Implementation */
+.checkbox-frame {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  /* Darker text */
+  user-select: none;
+  position: relative;
+}
+
+/* Hide native checkbox completely */
+.hidden-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+  margin: 0;
+}
+
+/* Custom Box */
+.styled-checkbox {
+  height: 22px;
+  width: 22px;
+  background-color: white;
+  border: 2px solid #9ca3af;
+  /* Darker, thicker border (Tailwind gray-400) */
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* Hover state */
+.checkbox-frame:hover .styled-checkbox {
+  border-color: #c6040a;
+}
+
+/* Checked State: Background */
+.hidden-checkbox:checked~.styled-checkbox {
+  background-color: #c6040a;
+  border-color: #c6040a;
+}
+
+/* Checked State: Checkmark */
+.hidden-checkbox:checked~.styled-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2.5px 2.5px 0;
+  /* Slightly thicker check */
+  transform: rotate(45deg);
+}
+
+/* Removed .forgot-password */
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(to right, #c6040a, #d9040b);
+  /* Subtle gradient for depth */
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(198, 4, 10, 0.25);
+  /* Attractive shadow */
+  font-family: 'DM Sans', sans-serif;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(198, 4, 10, 0.35);
+  background: linear-gradient(to right, #ba0308, #c6040a);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Social Login Removed */
+/* Register Link Removed */
+
+.error-alert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .left-panel-content {
+    padding: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-left-panel {
+    display: none;
+    /* Hide brand panel on mobile as per standard pattern */
+  }
+
+  .login-right-panel {
+    padding: 24px;
+  }
+
+  .form-container {
+    max-width: 100%;
+  }
+}

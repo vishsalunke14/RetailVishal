@@ -1,0 +1,30 @@
+{
+  "invoice_no": "INV1767269455",
+  "items": [
+    {
+      "item_id": 3,
+      "name": "honey",
+      "qty": 2.0,
+      "unit_price": 30.0,
+      "amount": 60.0
+    },
+    {
+      "item_id": 2,
+      "name": "sugar",
+      "qty": 1.0,
+      "unit_price": 35.0,
+      "amount": 35.0
+    },
+    {
+      "item_id": 3,
+      "name": "honey",
+      "qty": 35.0,
+      "unit_price": 30.0,
+      "amount": 1050.0
+    }
+  ],
+  "total_amount": 1145.0,
+  "grand_total": 1145.0,
+  "tax_amount": 0.0,
+  "created_at": "2026-01-01T17:40:55.818220"
+}

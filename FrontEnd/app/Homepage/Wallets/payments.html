@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Redirecting to PayU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #c6040a;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        p {
+            margin-top: 20px;
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        div {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function submitPayU(data) {
+            if (!data) return;
+
+            document.getElementById('key').value = data.key || '';
+            document.getElementById('txnId').value = data.txnid || '';
+            document.getElementById('amount').value = data.amount || '';
+            document.getElementById('productInfo').value = data.productinfo || '';
+            document.getElementById('firstname').value = data.firstname || '';
+            document.getElementById('email').value = data.email || '';
+            document.getElementById('udf1').value = data.udf1 || '';
+            document.getElementById('surl').value = data.surl || '';
+            document.getElementById('furl').value = data.furl || '';
+            document.getElementById('hash').value = data.hash || '';
+
+            // Optional fields
+            if (data.phone) {
+                var phoneInput = document.createElement('input');
+                phoneInput.type = 'hidden';
+                phoneInput.name = 'phone';
+                phoneInput.value = data.phone;
+                document.getElementById('payuForm').appendChild(phoneInput);
+            }
+
+            document.getElementById('payuForm').submit();
+        }
+    </script>
+</head>
+
+<body>
+    <div>
+        <div class="loader"></div>
+        <p>Redirecting to PayU...</p>
+
+        <form id="payuForm" method="post" action="https://test.payu.in/_payment">
+            <input type="hidden" name="key" id="key">
+            <input type="hidden" name="txnid" id="txnid">
+            <input type="hidden" name="amount" id="amount">
+            <input type="hidden" name="productinfo" id="productinfo">
+            <input type="hidden" name="firstname" id="firstname">
+            <input type="hidden" name="email" id="email">
+            <input type="hidden" name="udf1" id="udf1">
+            <input type="hidden" name="surl" id="surl">
+            <input type="hidden" name="furl" id="furl">
+            <input type="hidden" name="hash" id="hash">
+
+            <noscript>
+                <button type="submit">Continue to PayU</button>
+            </noscript>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+{
+	"info": {
+		"_postman_id": "b6a7a7a7-8f8f-4b4b-8c8c-0d0d0d0d0d0d",
+		"name": "Wallet Service Admin API Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Admin Loan Table",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adminpassword",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/credit-loan/admin/table",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-loan",
+						"admin",
+						"table"
+					]
+				},
+				"description": "Fetches the admin loan table with details like UserId, RequestedAmount, TenureMonths, and EmiAmount. \n\n**Note**: \n- Requires Basic Auth (admin/adminpassword) as configured in `application.properties`.\n- Ensure the Wallet Service is running on port 8082."
+			},
+			"response": []
+		}
+	]
+}

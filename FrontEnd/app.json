@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Retail Billing",
+    "slug": "BillingApp",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/Retail_Billing_2.png",
+    "scheme": "retailbilling",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.retailbilling.app"
+    },
+    "android": {
+      "package": "com.retailbilling.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/Retail_Billing.png",
+        "backgroundColor": "#c6040a"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/Retail_Billing.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4e061792-69a9-46ba-b017-f1a2d30e3abb"
+      }
+    },
+    "owner": "thynktech-india-2025"
+  }
+}
